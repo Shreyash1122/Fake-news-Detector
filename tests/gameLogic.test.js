@@ -30,6 +30,27 @@ test("snake grows and score increments when eating food", () => {
   assert.equal(next.score, 1);
 });
 
+test("eating the last open cell ends the game as a win", () => {
+  const state = {
+    ...createInitialState({ width: 2, height: 2 }),
+    snake: [
+      { x: 1, y: 0 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 }
+    ],
+    direction: "down",
+    queuedDirection: "down",
+    food: { x: 1, y: 1 }
+  };
+
+  const next = step(state);
+
+  assert.equal(next.score, 1);
+  assert.equal(next.gameOver, true);
+  assert.equal(next.won, true);
+  assert.deepEqual(next.food, { x: -1, y: -1 });
+});
+
 test("queueDirection prevents reversing into itself", () => {
   const state = createInitialState({ width: 10, height: 10 });
   const same = queueDirection(state, "left");

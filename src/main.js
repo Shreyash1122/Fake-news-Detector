@@ -67,7 +67,9 @@ function render() {
   scoreEl.textContent = String(state.score);
   bestScoreEl.textContent = String(bestScore);
 
-  if (state.gameOver) {
+  if (state.won) {
+    statusEl.textContent = "Perfect run! You filled the board. Hit Restart Run to play again.";
+  } else if (state.gameOver) {
     statusEl.textContent = "Run over. Hit Restart Run and go again.";
   } else if (state.paused) {
     statusEl.textContent = "Paused. Press Space or Resume when you’re ready.";

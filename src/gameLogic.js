@@ -30,6 +30,7 @@ export function createInitialState(options = {}) {
     food: placeFood(snake, width, height),
     score: 0,
     gameOver: false,
+    won: false,
     paused: false
   };
 }
@@ -98,12 +99,16 @@ export function step(state) {
     };
   }
 
+  const food = placeFood(snake, state.width, state.height);
+
   return {
     ...state,
     snake,
     direction,
     score: state.score + 1,
-    food: placeFood(snake, state.width, state.height)
+    food,
+    gameOver: food.x === -1,
+    won: food.x === -1
   };
 }
 
