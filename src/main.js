@@ -60,6 +60,11 @@ function restartLoop() {
     state = step(state);
     syncBestScore(state.score);
     render();
+
+    if (state.gameOver) {
+      window.clearInterval(tickTimer);
+      tickTimer = null;
+    }
   }, getTickMs());
 }
 
