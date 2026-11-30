@@ -40,7 +40,9 @@ export function queueDirection(state, nextDirection) {
     return state;
   }
 
-  if (state.snake.length > 1 && OPPOSITES[state.direction] === nextDirection) {
+  const activeDirection = state.queuedDirection ?? state.direction;
+
+  if (state.snake.length > 1 && OPPOSITES[activeDirection] === nextDirection) {
     return state;
   }
 

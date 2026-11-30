@@ -60,6 +60,14 @@ test("queueDirection prevents reversing into itself", () => {
   assert.equal(turned.queuedDirection, "up");
 });
 
+test("queueDirection prevents a rapid reversal after a queued turn", () => {
+  const state = createInitialState({ width: 10, height: 10 });
+  const turned = queueDirection(state, "up");
+  const reversed = queueDirection(turned, "down");
+
+  assert.equal(reversed.queuedDirection, "up");
+});
+
 test("collision with boundary sets game over", () => {
   const state = {
     ...createInitialState({ width: 4, height: 4 }),
